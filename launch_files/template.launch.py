@@ -86,6 +86,9 @@ def generate_launch_description():
         condition="true"
     )
 
+    # If you want to use a LaunchConfiguration, use this
+    # condition=IfCondition(my_launch_param)
+
     # If you want multiple conditions, use this
     # condition=IfCondition(
     #     PythonExpression(["'", bool_param_1, "' == 'false' and '", bool_param_2, "' == 'true'"])
