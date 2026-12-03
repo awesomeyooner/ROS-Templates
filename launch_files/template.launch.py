@@ -55,12 +55,25 @@ def generate_launch_description():
         ]
     )
 
-    my_node = Node(
+    # parameters are ROS PARAMETERS
+    # arguments are CLI ARGUMENTS
+    my_node = Node( 
         package="my_package",
         executable="my_node",
-        parameters=[my_params],
+        parameters=[
+            my_params,
+            {
+                "param1": "hello world!",
+                "param2": 324,
+                "param3": True
+            }
+        ],
         remappings=[
             ("~/robot_description", "/robot_description"),
+        ],
+        arguments=[
+            "-file", "my_file.txt",
+            "-enable_something"
         ]
     )
 
