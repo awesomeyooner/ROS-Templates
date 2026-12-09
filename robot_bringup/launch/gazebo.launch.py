@@ -19,28 +19,26 @@ from launch_ros.substitutions import FindPackageShare
 
 import xacro
 
+
+ARGUMENTS = [
+    DeclareLaunchArgument(
+        "world",
+        default_value="maze.sdf",
+        description="Which `.world` or `.sdf` world to load",
+    ),
+    DeclareLaunchArgument(
+        "robot_name",
+        default_value="my_robot",
+        description="The internal name of the robot in Gazebo",
+    )
+]
+
 def generate_launch_description():
 
     # The package this launch and where .world files are stores
-    package = "robot_bringup" # CHANGE ME
+    PACKAGE = "robot_bringup" # CHANGE ME
 
-    # Declare arguments
-    declared_arguments = []
-
-    declared_arguments.append(
-        DeclareLaunchArgument(
-            "world",
-            default_value="boxed_world.world",
-            description="Which `.world` world to load",
-        )
-    )
-
-    world = PathJoinSubstitution([
-        get_package_share_directory(package),
-        'worlds',
-        LaunchConfiguration('world')
-    ])
-
+    world = PathJoinSubstitution([FindPackageShare(PACKAGE), 'worlds', LaunchConfiguration('world')])
 
     gazebo = IncludeLaunchDescription(
         PythonLaunchDescriptionSource([os.path.join(
@@ -52,12 +50,24 @@ def generate_launch_description():
     spawn_entity = Node(
         package='ros_gz_sim', 
         executable='create',
-        arguments=['-topic', 'robot_description',
-                    '-name', 'my_robot', # CHANGE ME
-                    '-z', '0.1'],
-        output='screen')
+        arguments=[
+            '-topic', 'robot_description',
+            '-name', LaunchConfiguration("robot_name"),
 
-    bridge_params = os.path.join(get_package_share_directory(package), 'config','gz_bridge.yaml')
+            # XYZ in Meters
+            '-x', '0.0',
+            '-y', '-1.0',
+            '-z', '0.1',
+
+            # Rotation in Radians
+            '-R', '0.0',
+            '-P', '0.0',
+            '-Y', '0.0',
+        ],
+        output='screen'
+    )
+
+    bridge_params = os.path.join(get_package_share_directory(PACKAGE), 'config','gz_bridge.yaml')
 
     ros_gz_bridge = Node(
         package="ros_gz_bridge",
@@ -85,4 +95,4 @@ def generate_launch_description():
         # ros_gz_image_bridge
     ]
 
-    return LaunchDescription(declared_arguments + nodes)
+    return LaunchDescription(ARGUMENTS + nodes)

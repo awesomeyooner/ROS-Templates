@@ -20,31 +20,22 @@ from launch_ros.substitutions import FindPackageShare
 import xacro
 
 
+ARGUMENTS = [
+    DeclareLaunchArgument(
+        "use_sim_time",
+        default_value="False",
+        description="Whether or not to use sim time. Defaults to False",
+    )
+]
+
+
 def generate_launch_description():
 
-    # CHANGE ME
-    package = "robot_bringup"
-
-    # Declare arguments
-    declared_arguments = []
-
-    declared_arguments.append(
-        DeclareLaunchArgument(
-            "use_sim_time",
-            default_value="False",
-            description="Whether or not to use sim time. Defaults to False",
-        )
-    )
+    PACKAGE = "robot_bringup"
 
     use_sim_time = LaunchConfiguration("use_sim_time")
 
-    controller_params_file = PathJoinSubstitution(
-        [
-            FindPackageShare(package),
-            "config",
-            "robot_controllers.yaml",
-        ]
-    )
+    controller_params_file = PathJoinSubstitution([FindPackageShare(PACKAGE), "config", "robot_controllers.yaml"])
 
     controller_manager = Node(
         package="controller_manager",
@@ -53,7 +44,7 @@ def generate_launch_description():
         remappings=[
             ("~/robot_description", "/robot_description"),
         ],
-        parameters=[controller_params_file, {'-use_sim_time': use_sim_time}]
+        parameters=[controller_params_file, {'use_sim_time': use_sim_time}]
     )
 
     lifecycle_tracker = RegisterEventHandler(
@@ -71,4 +62,4 @@ def generate_launch_description():
     ]
 
     # Launch!
-    return LaunchDescription(declared_arguments + nodes)
+    return LaunchDescription(ARGUMENTS + nodes)

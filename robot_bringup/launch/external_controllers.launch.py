@@ -19,30 +19,26 @@ from launch_ros.substitutions import FindPackageShare
 
 import xacro
 
-def generate_launch_description():
 
-    # Declare arguments
-    declared_arguments = []
-
-    declared_arguments.append(
-        DeclareLaunchArgument(
-            "use_sim_time",
-            default_value="false",
-            description="Whether or not to use sim time. Defaults to false",
-        )
+ARGUMENTS = [
+    DeclareLaunchArgument(
+        "use_sim_time",
+        default_value="false",
+        description="Whether or not to use sim time. Defaults to false",
     )
+]
+
+def generate_launch_description():
 
     use_sim_time = LaunchConfiguration("use_sim_time")
     
-
     external_controllers_spawner = Node(
         package="controller_manager",
         executable="spawner",
         arguments=[
             "diff_drive_controller",
-            "--controller-manager", 
-            "/controller_manager"
-            ],
+            "--controller-manager", "/controller_manager"
+        ],
         parameters=[{'use_sim_time': use_sim_time}]
     )
    
@@ -50,4 +46,4 @@ def generate_launch_description():
         external_controllers_spawner
     ]
 
-    return LaunchDescription(declared_arguments + nodes)
+    return LaunchDescription(ARGUMENTS + nodes)
