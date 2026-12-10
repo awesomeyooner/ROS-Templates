@@ -21,8 +21,10 @@ slam_toolbox:
     # or at the dock, but they are mutually exclusive, if pose is given
     # will use pose
     #map_file_name: test_steve
-    # map_start_pose: [0.0, 0.0, 0.0]
     #map_start_at_dock: true
+    # map_start_pose: [0.0, 0.0, 0.0]
+
+    # map_file_name: "/home/ubuntu/ros2_ws/install/robot_bringup/share/robot_bringup/maps/maze"
 
     debug_logging: false
     throttle_scans: 1
