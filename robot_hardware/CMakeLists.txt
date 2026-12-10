@@ -8,7 +8,7 @@ endif()
 # In order to compile external libs
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
-# All .cpp files to compile
+# All .cpp files to compile (excluding robot_system_hardware.cpp)
 set( SRC_FILES
     # hardware/src/my_file.cpp
 )
