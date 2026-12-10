@@ -35,7 +35,7 @@ endif()
 
 # Description (urdf, xml, etc)
 install(
-  DIRECTORY config launch rviz worlds
+  DIRECTORY config launch rviz worlds maps
   DESTINATION share/${PROJECT_NAME}
 )
 
