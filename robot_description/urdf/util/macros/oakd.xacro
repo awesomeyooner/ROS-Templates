@@ -30,8 +30,8 @@
         </joint>
     
         <xacro:depth_camera name="${name}_rgb" namespace="${namespace}/rgb" parent="${name}" x="0.0073" y="0" z="0" roll="0" pitch="0" yaw="0" visualize="false"/>
-        <xacro:camera name="${name}_left" namespace="${namespace}/left" parent="${name}" x="0.0073" y="0.0375" z="0" roll="0" pitch="0" yaw="0" visualize="false"/>
-        <xacro:camera name="${name}_right" namespace="${namespace}/right" parent="${name}" x="0.0073" y="-0.0375" z="0" roll="0" pitch="0" yaw="0" visualize="false"/>
+        <xacro:camera name="${name}_left" namespace="${namespace}/left" parent="${name}" x="0.0073" y="0.0375" z="0" roll="0" pitch="0" yaw="0" visualize="false" format="L8"/>
+        <xacro:camera name="${name}_right" namespace="${namespace}/right" parent="${name}" x="0.0073" y="-0.0375" z="0" roll="0" pitch="0" yaw="0" visualize="false" format="L8"/>
         <xacro:imu name="${name}_imu" namespace="${namespace}/imu" parent="${name}" x="0" y="0" z="0" roll="0" pitch="0" yaw="0" visualize="false"/>
 
     </xacro:macro>
