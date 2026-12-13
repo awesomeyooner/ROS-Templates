@@ -2,7 +2,7 @@
 
 Guide for using Apriltags in ROS 2
 
-![detection-running](./pics/detection-running.png)
+![detection-running](docs/pics/detection-running.png)
 
 ## Setup
 
@@ -38,7 +38,7 @@ All cameras are different, even the same models.
 
 To account for these differences, we must calibrate each camera we use.
 
-To do so, please follow this [guide](docs/Calibrating-Cameras.md)
+To do so, please follow this [guide](../cameras/docs/Calibrating-Cameras.md)
 
 ### Simulation
 
@@ -48,7 +48,7 @@ If you would like to use Apriltags in Gazebo, please follow this [guide](docs/Se
 
 The `size` parameter is defined as the length of the black border in meters
 
-![tag-size](pics/tag-size.png)
+![tag-size](docs/pics/tag-size.png)
 
 ## Usage
 
