@@ -22,7 +22,7 @@
         <ros2_control name="${name}" type="system">
 
             <hardware>
-                <plugin>robot_description/RobotSystemHardware</plugin>
+                <plugin>robot_hardware/RobotSystemHardware</plugin>
 
                 <!-- For initializing the serial port -->
                 <param name="MCU_field">product</param>
