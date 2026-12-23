@@ -20,6 +20,8 @@ from launch_ros.substitutions import FindPackageShare
 import xacro
 
 
+PACKAGE = "my_package"
+
 ARGUMENTS = [
     DeclareLaunchArgument(
         "use_sim_time",
@@ -49,7 +51,7 @@ def generate_launch_description():
     # YAML Params
     my_params = PathJoinSubstitution(
         [
-            FindPackageShare("my_package"),
+            FindPackageShare(PACKAGE),
             "config",
             "my_params.yaml",
         ]
@@ -78,10 +80,10 @@ def generate_launch_description():
     )
 
     my_launch = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(os.path.join(get_package_share_directory("my_package"), "launch", "my_launch.launch.py")),
+        PythonLaunchDescriptionSource(os.path.join(get_package_share_directory(PACKAGE), "launch", "my_launch.launch.py")),
         launch_arguments={
             "my_param": "Hello World!",
-            "params_file": os.path.join(get_package_share_directory('joystick_driver'),'config','joystick.yaml')
+            "params_file": os.path.join(get_package_share_directory(PACKAGE),'config','joystick.yaml')
         }.items(),
         condition="true"
     )

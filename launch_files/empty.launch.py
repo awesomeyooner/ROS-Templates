@@ -20,6 +20,8 @@ from launch_ros.substitutions import FindPackageShare
 import xacro
 
 
+PACKAGE = "my_package"
+
 ARGUMENTS = [
     # Add...
 ]
