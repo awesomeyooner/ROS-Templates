@@ -29,6 +29,12 @@ ARGUMENTS = [
         description="Whether or not to use sim time. Defaults to false",
     ),
     DeclareLaunchArgument(
+        "param_with_choices",
+        default_value="false",
+        choices=["true", "false"],
+        description="Example of a launch params",
+    ),
+    DeclareLaunchArgument(
         "My_Param",
         default_value="Hello World",
         description="Example of a launch params",
