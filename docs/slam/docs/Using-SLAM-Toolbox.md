@@ -71,6 +71,13 @@ use_map_saver: true
 mode: mapping # localization
 ```
 
+and also change these to your specific LiDAR, this is for RPLiDAR A1
+
+```yaml
+min_laser_range: 0.0 #for rastering images
+max_laser_range: 12.0 #for rastering images
+```
+
 ### Map Files
 
 If you have a premapped map file, load it using
@@ -120,4 +127,34 @@ $ ros2 service list | grep serialize
 
 # Call the service. You might need to change the service path
 $ ros2 service call /slam_toolbox/serialize_map slam_toolbox/srv/SerializePoseGraph "{filename: 'my_map_serialized'}"
+```
+
+#### Resetting Map Data
+
+If your map ever gets too broken beyond repair, call the following
+
+```bash
+ros2 service call /slam_toolbox/reset slam_toolbox/srv/Reset
+```
+
+The service may be different, so use this to check
+
+```bash
+ros2 service list
+```
+
+### Running Faster
+
+If you find the map updating pretty slowly, update the following parameters
+
+```yaml
+# How often the map updates (every 1 second)
+map_update_interval: 1.0
+
+# The minimum amount of time (seconds) to wait before processing a new scan
+minimum_time_interval: 0.1
+
+# Minimum distance and angle needed to process a new scan
+minimum_travel_distance: 0.05
+minimum_travel_heading: 0.15
 ```

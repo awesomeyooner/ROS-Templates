@@ -27,3 +27,20 @@ Launch driver + RViz
 ```bash
 ros2 launch rplidar_ros view_rplidar.launch.py
 ```
+
+## Parameters
+
+These are the parameters I like to use. 
+
+`angle_compensate: true` is especially important beacuse it caps the size of the scan array to a fixed number
+
+```yaml
+rplidar_node:
+  ros__parameters:
+    frame_id: "laser_frame"
+    topic_name: "scan"
+    flip_x_axis: false
+    scan_mode: "Standard"
+    angle_compensate: true
+
+```
