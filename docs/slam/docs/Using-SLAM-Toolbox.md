@@ -11,6 +11,7 @@ SLAM Toolbox is a package that allows you to perform 2D SLAM
     - [Map Files](#map-files)
         - [Saving Occupancy Grid](#saving-occupancy-grid)
         - [Saving PoseGraph Data](#saving-posegraph-data)
+        - [Resetting Map Data](#resetting-map-data)
 
 
 ## Install
